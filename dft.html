@@ -309,7 +309,7 @@ td.ok{color:var(--good);font-weight:650}
 var $=function(s){return document.querySelector(s);};
 var cssCache={};
 function css(n){if(!(n in cssCache))cssCache[n]=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return cssCache[n];}
-function setup(c){var dpr=window.devicePixelRatio||1,w=c.clientWidth,h=+c.getAttribute('height');
+function setup(c){var dpr=window.devicePixelRatio||1,w=c.clientWidth,h=+(c.dataset.h||(c.dataset.h=c.getAttribute('height')));
   c.style.height=h+'px';c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);var g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
   g.font='12px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';return {g:g,w:w,h:h};}
 function onFrame(f){var p=false;return function(){if(p)return;p=true;requestAnimationFrame(function(){p=false;f();});};}
